@@ -26,4 +26,8 @@ public class ProductService {
     public String getProductById(String id) {
         return productGateway.getProductById(id);
     }
+
+    public String askProductById(String id, String query) {
+        return productGateway.askProductById(id, query);
+    }
 }

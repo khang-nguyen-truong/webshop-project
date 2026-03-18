@@ -88,65 +88,15 @@ export default function Login() {
 }
 
 const styles = {
-    fullPage: {
-        display: 'flex',
-        minHeight: '100vh',
-        width: '100%',
-        fontFamily: 'Arial, sans-serif'
-    },
-    heading: {
-        fontSize: '48px',
-        marginBottom: '20px'
-    },
-    subtitle: {
-        fontSize: '18px'
-    },
-    rightSide: {
-        flex: 1,
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        padding: '60px'
-    },
-    form: {
-        display: 'flex',
-        flexDirection: 'column',
-        maxWidth: '400px',
-        margin: '0 auto'
-    },
-    input: {
-        padding: '12px',
-        marginBottom: '15px',
-        borderRadius: '6px',
-        border: '1px solid #ccc',
-        fontSize: '16px',
-        outline: 'none'
-    },
-    buttonContainer: {
-        display: 'flex',
-        justifyContent: 'space-between'
-    },
-    button: {
-        flex: 1,
-        padding: '12px',
-        margin: '0 5px',
-        borderRadius: '6px',
-        border: 'none',
-        fontWeight: 'bold',
-        cursor: 'pointer'
-    },
-    register: {
-        background: '#f0f0f0',
-        color: '#333'
-    },
-    login: {
-        background: '#1890ff',
-        color: '#fff'
-    },
-    error: {
-        color: 'red',
-        fontWeight: 'bold',
-        marginBottom: '20px',
-        textAlign: 'center'
-    }
+    fullPage: { display: 'flex', minHeight: '100vh', width: '100%', fontFamily: 'Arial, sans-serif' },
+    heading: { fontSize: '48px', marginBottom: '20px' },
+    subtitle: { fontSize: '18px' },
+    rightSide: { flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '60px' },
+    form: { display: 'flex', flexDirection: 'column', maxWidth: '400px', margin: '0 auto' },
+    input: { padding: '12px', marginBottom: '15px', borderRadius: '6px', border: '1px solid #ccc', fontSize: '16px', outline: 'none' },
+    buttonContainer: { display: 'flex', justifyContent: 'space-between' },
+    button: { flex: 1, padding: '12px', margin: '0 5px', borderRadius: '6px', border: 'none', fontWeight: 'bold', cursor: 'pointer' },
+    register: { background: '#f0f0f0', color: '#333' },
+    login: { background: '#1890ff', color: '#fff' },
+    error: { color: 'red', fontWeight: 'bold', marginBottom: '20px', textAlign: 'center' }
 }

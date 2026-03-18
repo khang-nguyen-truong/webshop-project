@@ -36,4 +36,16 @@ public class OrderService {
 
         return newOrder;
     }
+
+    public String deleteOrder(String customerId, String orderId) {
+        Order order = orderRepository.findById(orderId).orElse(null);
+
+        if (order == null || !order.getCustomerId().equals(customerId)) {
+            return "Order not found";
+        }
+
+        orderRepository.deleteById(orderId);
+
+        return "Order deleted";
+    }
 }

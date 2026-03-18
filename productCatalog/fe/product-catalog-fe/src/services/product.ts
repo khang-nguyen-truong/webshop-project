@@ -34,6 +34,15 @@ export async function updateProduct(id: string, product: Partial<TProduct>): Pro
     return response.json()
 }
 
+export async function uploadProductDocument(id: string, formdata: FormData): Promise<string> {
+    const response = await fetch(`${API_URL}/${id}/document`, {
+        method: 'PUT',
+        headers: {},
+        body: formdata,
+    })
+    return response.json()
+}
+
 export async function deleteProduct(id: string) {
     const response = await fetch(`${API_URL}/${id}`, {
         method: 'DELETE',

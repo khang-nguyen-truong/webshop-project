@@ -24,23 +24,15 @@ public class DocumentService {
     private DocumentRepository documentRepository;
 
     public String ask(Long productId, String question) {
-        System.out.println("productId " + productId);
-        System.out.println("question " + question);
-
         String vectorLiteral = aiService.getVectorLiteral(question);
 
         List<Document> documents = documentRepository.findSimilar(productId, vectorLiteral);
-
-        System.out.println("documentsize " + documents.size());
 
         String context = documents.stream()
                 .map(doc -> doc.getContent())
                 .collect(Collectors.joining("\n\n"));
 
-        System.out.println("context " + context);
-
-        // return aiService.ask(question, context);
-        return context;
+        return aiService.ask(question, context);
     }
 
     public void updateDocument(Long productId, File pdfFile) {

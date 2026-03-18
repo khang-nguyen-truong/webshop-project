@@ -30,3 +30,11 @@ export async function getProductById(id: string): Promise<TProduct> {
     const res = await axiosClient.get(endpointUrl)
     return res.data
 }
+
+export async function askProductById(id: string, query: string): Promise<string> {
+    const endpointUrl = `${baseRoute}/${id}/ask`
+    const res = await axiosClient.get(endpointUrl, {
+        params: { query }
+    })
+    return res.data
+}

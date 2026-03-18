@@ -58,4 +58,15 @@ public class ProductGateway {
                 .bodyToMono(String.class)
                 .block();
     }
+
+    public String askProductById(String id, String query) {
+        String uri = baseUrl + "/products/" + id + "/ask?query=" + query;
+
+        return webClient
+                .get()
+                .uri(uri)
+                .retrieve()
+                .bodyToMono(String.class)
+                .block();
+    }
 }

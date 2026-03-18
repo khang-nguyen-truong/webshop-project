@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -51,6 +52,17 @@ public class OrderController {
         return newOrder != null
                 ? ResponseEntity.ok(newOrder)
                 : ResponseEntity.badRequest().build();
+    }
+
+    @DeleteMapping("/{orderId}")
+    public ResponseEntity<String> deleteOrder(
+            @RequestHeader("Authorization") String authHeader,
+            @PathVariable String orderId) {
+        String customerId = JwtUtil.extractIdFromAuthHeader(authHeader);
+
+        String responseMessage = orderService.deleteOrder(customerId, orderId);
+
+        return ResponseEntity.ok(responseMessage);
     }
 
 }

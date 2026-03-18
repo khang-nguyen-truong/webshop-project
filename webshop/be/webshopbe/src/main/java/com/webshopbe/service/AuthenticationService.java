@@ -41,14 +41,14 @@ public class AuthenticationService {
         Customer foundCustomer = customerRepository.findByUsername(customer.getUsername());
 
         if (foundCustomer == null) {
-            throw new RuntimeException("No username found");
+            return null;
         }
 
         if (passwordEncoder.matches(customer.getPassword(), foundCustomer.getHashedPassword())) {
             AuthenticationDTO authenticationDto = new AuthenticationDTO(foundCustomer);
             return authenticationDto;
         } else {
-            throw new RuntimeException("Wrong password");
+            return null;
         }
 
     }

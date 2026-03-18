@@ -39,4 +39,13 @@ public class ProductController {
         String product = productService.getProductById(id);
         return product != null ? ResponseEntity.ok(product) : ResponseEntity.notFound().build();
     }
+
+    @GetMapping("/{id}/ask")
+    public ResponseEntity<String> askProductById(
+            @PathVariable String id,
+            @RequestParam(required = false) String query) {
+        String response = productService.askProductById(id, query);
+        return ResponseEntity.ok(response);
+    }
+
 }

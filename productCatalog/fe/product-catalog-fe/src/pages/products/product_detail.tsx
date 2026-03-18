@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { createProduct, deleteProduct, getProductById, updateProduct } from '../../services/product.js'
+import { createProduct, deleteProduct, getProductById, updateProduct, uploadProductDocument } from '../../services/product.js'
 import { TProduct } from '../../types/product.js'
 
 export default function ProductDetail() {
@@ -10,6 +10,9 @@ export default function ProductDetail() {
 
     const [product, setProduct] = useState<Partial<TProduct>>({})
     const [categoriesText, setCategoriesText] = useState("");
+
+    const [pdfFile, setPdfFile] = useState<File | null>(null);
+    const [uploadMessage, setUploadMessage] = useState('');
 
     useEffect(() => {
         if (id == 'new') {
@@ -65,7 +68,7 @@ export default function ProductDetail() {
         createProduct({ ...product, categories })
             .then((res) => {
                 console.log('success', res);
-                // setProduct(res)
+                setProduct(res)
             })
             .catch((error) => {
                 console.log('error', error);
@@ -112,11 +115,33 @@ export default function ProductDetail() {
             })
     }
 
+    function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
+        if (event.target.files && event.target.files[0]) {
+            setPdfFile(event.target.files[0]);
+            setUploadMessage('');
+        }
+    }
+
+    async function handleUploadPdf() {
+        if (!pdfFile) {
+            setUploadMessage('Please select a PDF first.');
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('file', pdfFile);
+
+        uploadProductDocument(id, formData)
+            .then(() => setUploadMessage('Upload successful!'))
+            .catch(() => setUploadMessage('Upload failed.'))
+    }
+
     return (
         <>
             <div>
                 ID
                 <input
+                    id="id"
                     disabled
                     defaultValue={product.id}
                 />
@@ -124,6 +149,7 @@ export default function ProductDetail() {
             <div>
                 Name
                 <input
+                    id="name"
                     value={product.name}
                     name="name"
                     onChange={handleDetailFormChange}
@@ -132,6 +158,7 @@ export default function ProductDetail() {
             <div>
                 Stock
                 <input
+                    id="stock"
                     value={product.stock}
                     name="stock"
                     onChange={handleDetailFormChange}
@@ -140,6 +167,7 @@ export default function ProductDetail() {
             <div>
                 Price
                 <input
+                    id="price"
                     value={product.price}
                     name="price"
                     onChange={handleDetailFormChange}
@@ -149,6 +177,7 @@ export default function ProductDetail() {
                 Description
                 <div>
                     <textarea
+                        id="description"
                         rows={5}
                         value={product.description}
                         name="description"
@@ -156,16 +185,30 @@ export default function ProductDetail() {
                     />
                 </div>
             </div>
-            <textarea
-                placeholder="Enter categories, one per line"
-                value={categoriesText}
-                onChange={(e) => setCategoriesText(e.target.value)}
-                rows={5}
-            />
+            <div>
+                Categories
+                <div>
+                    <textarea
+                        id="categories"
+                        placeholder="Enter categories, one per line"
+                        value={categoriesText}
+                        onChange={(e) => setCategoriesText(e.target.value)}
+                        rows={5}
+                    />
+                </div>
+            </div>
+
+            <div>
+                <input type="file" accept="application/pdf" onChange={handleFileChange} />
+                <button onClick={handleUploadPdf}>Upload PDF</button>
+                {uploadMessage && <p>{uploadMessage}</p>}
+            </div>
+
             <div>
                 {
                     isAdd &&
                     <button
+                        id='addBtn'
                         onClick={handleCreateClick}
                     >
                         Create
@@ -180,6 +223,7 @@ export default function ProductDetail() {
                             Update
                         </button>
                         <button
+                            id='deleteBtn'
                             onClick={handleDeleteClick}
                         >
                             Delete
